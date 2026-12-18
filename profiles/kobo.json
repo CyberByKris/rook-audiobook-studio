@@ -1,0 +1,21 @@
+{
+  "id": "kobo",
+  "version": "1.2.0",
+  "kind": "audio",
+  "description": "Kobo MP3 upload profile. Commercial eligibility remains a separate rights decision.",
+  "metadata_policy": {"version":"1.0.0","required_fields":["title","author","artist","narrator","album","copyright","ai_disclosure"]},
+  "operations": ["measure", "true_peak_manage", "resample", "encode", "metadata", "artwork"],
+  "output_formats": ["mp3"],
+  "sample_rate_hz": 48000,
+  "channels": "project",
+  "codec": "libmp3lame",
+  "bit_rate_bps": 96000,
+  "cbr": true,
+  "true_peak_ceiling_dbtp": -2.0,
+  "processing": {"role":"narration","static_gain_preferred":true,"limiter_mode":"fallback","automatic_makeup_gain":false,"max_static_reduction_db":12.0,"rms_normalization":false,"compression":false,"noise_reduction":false},
+  "max_file_bytes": 200000000,
+  "max_project_bytes": 2000000000,
+  "preserve_metadata": true,
+  "attach_artwork": true,
+  "cover_max_bytes": 5000000
+}

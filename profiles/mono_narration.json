@@ -1,0 +1,16 @@
+{
+  "id": "mono_narration",
+  "version": "1.2.0",
+  "kind": "audio",
+  "description": "Lossless mono narration master preserving the source sample rate unless explicitly authorized.",
+  "metadata_policy": {"version":"1.0.0","required_fields":["title","author","artist","narrator","album","copyright","ai_disclosure"]},
+  "operations": ["measure", "true_peak_manage", "encode", "metadata"],
+  "output_formats": ["wav"],
+  "sample_rate_hz": "source",
+  "channels": 1,
+  "codec": "pcm_s24le",
+  "true_peak_ceiling_dbtp": -3.5,
+  "processing": {"role":"narration","static_gain_preferred":true,"limiter_mode":"fallback","automatic_makeup_gain":false,"max_static_reduction_db":12.0,"rms_normalization":false,"compression":false,"noise_reduction":false},
+  "preserve_metadata": true,
+  "attach_artwork": false
+}

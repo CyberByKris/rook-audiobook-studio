@@ -1,0 +1,5 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"ROOK project","type":"object",
+  "required":["project_id","title","source_roots","output_root","sections","rights"],
+  "properties":{"project_id":{"type":"string"},"title":{"type":"string"},"source_roots":{"type":"array","minItems":1,"items":{"type":"string"}},"output_root":{"type":"string"},"sections":{"type":"array","minItems":1,"items":{"type":"object","required":["id","path","sha256","duration_seconds"],"properties":{"id":{"type":"string"},"path":{"type":"string"},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"duration_seconds":{"type":"number","exclusiveMinimum":0},"gap_after_seconds":{"type":"number","minimum":0}}}},"rights":{"type":"object"}}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema","title":"ROOK production authorization v0.2.2","type":"object","additionalProperties":false,
+  "required":["authorization_id","project_id","engine_id","engine_version","profile_id","profile_version","issued_at","expires_at","approved_by","approval_scope","authorized_destination","permitted_operations","permitted_output_formats","processing_parameters","metadata_policy_version","canonical_metadata","max_total_duration_ns","expected_output_duration_ns","sections"],
+  "properties":{
+    "authorization_id":{"type":"string","minLength":1},"project_id":{"type":"string"},"engine_id":{"const":"ROOK-AUDIOBOOK-STUDIO"},"engine_version":{"const":"0.2.2"},"profile_id":{"type":"string"},"profile_version":{"const":"1.2.0"},
+    "issued_at":{"type":"string","format":"date-time"},"expires_at":{"type":"string","format":"date-time"},"approved_by":{"type":"string","minLength":1},"approval_scope":{"type":"string","minLength":1},"authorized_destination":{"type":"string"},
+    "permitted_operations":{"type":"array","items":{"enum":["measure","true_peak_manage","resample","mix_channels","encode","metadata","chapters","artwork","concat"]},"uniqueItems":true},
+    "permitted_output_formats":{"type":"array","items":{"enum":["wav","mp3","m4b"]},"uniqueItems":true},"processing_parameters":{"type":"object"},
+    "metadata_policy_version":{"const":"1.0.0"},
+    "canonical_metadata":{"type":"object","additionalProperties":false,"required":["title","author","artist","narrator","album","copyright","ai_disclosure"],"properties":{"title":{"type":"string","minLength":1},"author":{"type":"string","minLength":1},"artist":{"type":"string","minLength":1},"narrator":{"type":"string","minLength":1},"album":{"type":"string","minLength":1},"copyright":{"type":"string","minLength":1},"ai_disclosure":{"type":"string","minLength":1}}},
+    "max_total_duration_ns":{"type":"integer","exclusiveMinimum":0},"expected_output_duration_ns":{"type":"integer","exclusiveMinimum":0},
+    "sections":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","path","sha256","sample_rate_hz","start_sample","end_sample","max_samples"],"properties":{"id":{"type":"string"},"path":{"type":"string"},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"sample_rate_hz":{"type":"integer","exclusiveMinimum":0},"start_sample":{"type":"integer","minimum":0},"end_sample":{"type":"integer","exclusiveMinimum":0},"max_samples":{"type":"integer","exclusiveMinimum":0}}}}
+  }
+}

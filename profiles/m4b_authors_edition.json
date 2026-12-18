@@ -1,0 +1,18 @@
+{
+  "id": "m4b_authors_edition",
+  "version": "1.2.0",
+  "kind": "m4b",
+  "description": "Stereo AAC Author's Edition with ordered chapters, intentional gaps, metadata, artwork and AI disclosure.",
+  "metadata_policy": {"version":"1.0.0","required_fields":["title","author","artist","narrator","album","copyright","ai_disclosure"]},
+  "operations": ["measure", "true_peak_manage", "resample", "mix_channels", "encode", "metadata", "chapters", "artwork", "concat"],
+  "output_formats": ["m4b"],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec": "aac",
+  "bit_rate_bps": 160000,
+  "gap_policy": "include_in_preceding_chapter",
+  "preserve_metadata": true,
+  "attach_artwork": true,
+  "require_ai_disclosure": true,
+  "processing": {"static_gain_preferred":true,"limiter_mode":"fallback","automatic_makeup_gain":false,"max_static_reduction_db":12.0,"narration_true_peak_ceiling_dbtp":-3.5,"music_true_peak_ceiling_dbtp":-1.0,"narration_rms_normalization":false,"compression":false,"noise_reduction":false,"preserve_music_stereo_imaging":true,"preserve_music_dynamics":true,"music_loudness_above_narration_lu_min":2.0,"music_loudness_above_narration_lu_max":3.0,"intentional_gap_seconds":2.5,"crossfade":false,"decoded_aac_verification":true,"encoder_padding_max_seconds":0.1}
+}
